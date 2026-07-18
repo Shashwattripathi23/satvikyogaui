@@ -43,7 +43,6 @@ import {
   FaCalendarAlt,
   FaPhone,
   FaMapMarkerAlt,
-  FaStar,
   FaChevronLeft,
   FaChevronRight,
   FaSpa,
@@ -56,7 +55,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isNavExpanded, setIsNavExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
   const [showFullAbout, setShowFullAbout] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [selectedSpecialService, setSelectedSpecialService] = useState(0);
@@ -146,7 +145,6 @@ function App() {
         "special-services",
         "schedule",
         "pricing",
-        "reviews",
         "about",
         "contact",
       ];
@@ -226,11 +224,10 @@ function App() {
 
   const navItems = [
     { icon: <FaHome />, label: "Home", href: "#home" },
-    { icon: <GiMeditation />, label: "Services", href: "#services" },
-    { icon: <FaSpa />, label: "Special Services", href: "#special-services" },
+    { icon: <GiMeditation />, label: "Yoga Forms", href: "#services" },
+    { icon: <FaSpa />, label: "Other Offerings", href: "#special-services" },
     { icon: <FaCalendarAlt />, label: "Schedule", href: "#schedule" },
     { icon: <FaDollarSign />, label: "Pricing", href: "#pricing" },
-    { icon: <FaStar />, label: "Reviews", href: "#reviews" },
     { icon: <FaPhone />, label: "Contact Us", href: "#contact" },
     // { icon: <FaMapMarkerAlt />, label: "Location", href: "#location" },
   ];
@@ -459,38 +456,6 @@ function App() {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Emma Thompson",
-      text: "Saatvik Yoga has transformed my life. The peaceful environment and expert instructors have helped me find inner balance.",
-      rating: 5,
-      age: 32,
-    },
-    {
-      name: "James Wilson",
-      text: "The meditation classes are exceptional. I've never felt more centered and focused in my daily life.",
-      rating: 5,
-      age: 45,
-    },
-    {
-      name: "Maria Garcia",
-      text: "Beautiful studio with amazing energy. The Vinyasa flow classes are challenging yet accessible for all levels.",
-      rating: 5,
-      age: 28,
-    },
-    {
-      name: "Robert Chen",
-      text: "As a senior, I appreciate the gentle approach and personalized attention. My flexibility and balance have improved tremendously.",
-      rating: 5,
-      age: 67,
-    },
-    {
-      name: "Sarah Mitchell",
-      text: "The Hatha Yoga classes are perfect for beginners. The instructor's guidance and patience made me feel comfortable from day one.",
-      rating: 5,
-      age: 36,
-    },
-  ];
 
   return (
     <>
@@ -697,7 +662,7 @@ function App() {
                   className="text-3xl md:text-4xl lg:text-6xl text-center text-matcha font-bold"
                   style={{ fontFamily: "'Dancing Script', cursive" }}
                 >
-                  Our Services
+                  Yoga Forms
                 </h3>
 
                 {/* Right decorations */}
@@ -951,7 +916,7 @@ function App() {
                   className="text-3xl md:text-4xl lg:text-5xl text-center text-matcha font-bold"
                   style={{ fontFamily: "'Dancing Script', serif" }}
                 >
-                  Special Services
+                  Other Offerings
                 </h3>
 
                 {/* Right decorations */}
@@ -1126,7 +1091,7 @@ function App() {
           </section>
 
           {/* About Me Section */}
-          <section className="py-16 md:py-24 bg-gradient-to-b from-almond-light via-white to-almond-light relative -b-[100px]  ">
+          <section id="about" className="py-16 md:py-24 bg-gradient-to-b from-almond-light via-white to-almond-light relative -b-[100px]  ">
             <div className=" mx-auto px-4 md:px-8  border-black">
               <div className="flex items-center justify-center gap-4 mb-12 md:mb-16 scroll-animate">
                 {/* Left decorations */}
@@ -1304,7 +1269,7 @@ function App() {
           {/* Schedule Section */}
           <section
             id="schedule"
-            className="py-16 md:py-24 bg-gradient-to-b from-white via-almond-light to-almond-light relative"
+            className="py-16 md:py-24 bg-gradient-to-b from-almond-light via-white to-almond-light relative"
           >
             <div className="max-w-7xl mx-auto px-4 md:px-8">
               <div className="flex items-center justify-center gap-4 mb-12 md:mb-16 scroll-animate">
@@ -1596,127 +1561,6 @@ function App() {
             </div>
           </section>
 
-          {/* Reviews Section */}
-          <section
-            id="reviews"
-            className="py-12 md:py-24 bg-gradient-to-b from-white via-almond-light to-white relative rounded-b-[100px] pt-16 md:pt-40"
-          >
-            <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <div className="flex items-center justify-center gap-4 mb-12 md:mb-16 scroll-animate">
-                {/* Left decorations */}
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-matcha"></div>
-                  <div className="w-3 h-3 rounded-full bg-matcha"></div>
-                  <div
-                    className="w-16 h-1 bg-gradient-to-r from-transparent to-matcha"
-                    style={{ clipPath: "polygon(0 50%, 100% 0, 100% 100%)" }}
-                  ></div>
-                </div>
-
-                <h3 className="font-inter text-3xl md:text-4xl lg:text-5xl text-center text-matcha font-bold">
-                  Reviews
-                </h3>
-
-                {/* Right decorations */}
-                <div className="flex items-center gap-2">
-                  <div
-                    className="w-16 h-1 bg-gradient-to-l from-transparent to-matcha"
-                    style={{ clipPath: "polygon(0 0, 100% 50%, 0 100%)" }}
-                  ></div>
-                  <div className="w-3 h-3 rounded-full bg-matcha"></div>
-                  <div className="w-2 h-2 rounded-full bg-matcha"></div>
-                </div>
-              </div>
-
-              {/* Carousel Container */}
-              <div className="relative max-w-5xl mx-auto">
-                {/* Navigation Arrows */}
-                {/* <button
-                onClick={() =>
-                  setCurrentTestimonial((prev) =>
-                    prev === 0 ? testimonials.length - 1 : prev - 1
-                  )
-                }
-                className="absolute left-0 md:-left-16 top-1/2 -translate-y-1/2 z-10 bg-matcha text-white rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
-              >
-                <FaChevronLeft className="text-xl" />
-              </button> */}
-
-                <button
-                  onClick={() =>
-                    setCurrentTestimonial((prev) =>
-                      prev === testimonials.length - 1 ? 0 : prev + 1
-                    )
-                  }
-                  className="absolute right-0 md:-right-16 top-1/2 -translate-y-1/2 z-10 bg-matcha text-white rounded-full w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
-                >
-                  <FaChevronRight className="text-xl" />
-                </button>
-
-                {/* Review Card */}
-                <div className="bg-gradient-to-br from-white to-almond-light rounded-3xl p-6 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-vanilla transition-all duration-500 hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] scroll-animate">
-                  <div
-                    key={currentTestimonial}
-                    className="transition-all duration-500 ease-in-out"
-                    style={{ animation: "fadeIn 0.5s ease-in-out" }}
-                  >
-                    {/* Quote Icon */}
-                    <div className="text-7xl text-chai-light mb-6 font-serif leading-none">
-                      “
-                    </div>
-
-                    {/* Review Text */}
-                    <p className="text-lg md:text-xl lg:text-2xl leading-relaxed text-gray-700 mb-8 italic text-center max-w-3xl mx-auto">
-                      {testimonials[currentTestimonial].text}
-                    </p>
-
-                    {/* Rating Stars */}
-                    <div className="flex justify-center mb-8">
-                      {[...Array(testimonials[currentTestimonial].rating)].map(
-                        (_, i) => (
-                          <FaStar
-                            key={i}
-                            className="text-pistache text-xl md:text-2xl mx-1 drop-shadow-sm"
-                          />
-                        )
-                      )}
-                    </div>
-
-                    {/* Reviewer Info */}
-                    <div className="flex flex-col items-center gap-4">
-                      <div className="w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-matcha to-pistache rounded-full flex items-center justify-center text-white text-3xl md:text-4xl font-bold shadow-lg">
-                        {testimonials[currentTestimonial].name.charAt(0)}
-                      </div>
-                      <div className="text-center">
-                        <div className="font-semibold text-matcha text-lg md:text-xl tracking-wide">
-                          {testimonials[currentTestimonial].name}
-                        </div>
-                        <div className="text-gray-500 text-sm md:text-base">
-                          Age {testimonials[currentTestimonial].age}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Dots Indicator */}
-                <div className="flex justify-center gap-2 mt-8">
-                  {testimonials.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentTestimonial(index)}
-                      className={`transition-all duration-300 rounded-full ${
-                        currentTestimonial === index
-                          ? "bg-matcha w-8 h-3"
-                          : "bg-chai-light w-3 h-3 hover:bg-pistache"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
           {/* Contact Section */}
           <section
             id="contact"
@@ -1734,7 +1578,12 @@ function App() {
                   ></div>
                 </div>
 
-                <h3 className="font-Inter text-3xl md:text-4xl lg:text-5xl text-center text-matcha font-bold">
+                <h3 className="font-Inter text-3xl md:text-4xl lg:text-5xl text-center text-matcha font-bold"
+                
+                style={{
+                  fontFamily: "'Dancing Script', cursive" 
+                }}
+                >
                   Contact Us
                 </h3>
 
@@ -1906,7 +1755,7 @@ function App() {
                       1326 CP Almere, Netherlands
                     </p>
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
-                      Email: satvik.yoga11@gmail.com
+                      Email: info@satvikyoga.nl
                     </p>
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
                       Phone : +31 6 44518699
@@ -2051,7 +1900,7 @@ function App() {
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
                       Phone: +31 6 44518699
                       <br />
-                      Email: satvik.yoga11@gmail.com
+                      Email: info@satvikyoga.nl
                     </p>
 
                     <button
