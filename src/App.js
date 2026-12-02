@@ -61,6 +61,7 @@ function App() {
   const [selectedSpecialService, setSelectedSpecialService] = useState(0);
   // const [scrollElements, setScrollElements] = useState([]);
   const [selectedService, setSelectedService] = useState(0);
+  const [scheduleFilter, setScheduleFilter] = useState("all");
   const serviceTabsRef = useRef(null);
   const specialServiceTabsRef = useRef(null);
   const [showContactPopup, setShowContactPopup] = useState(false);
@@ -241,7 +242,12 @@ function App() {
       icon: "",
       duration: "60 mins",
       image: hathayoga,
-      schedule: ["Tuesday 7:00-8:00 PM"],
+      schedule: [
+        "Monday 19:00–20:00 · Yoga Centrum Oosterwold",
+        "Tuesday 19:00–20:00 · Buurtcentrum Parkwijk",
+        "Thursday 19:30–20:45 · Yoga Centrum Oosterwold",
+        "Sunday 10:00–11:00 · Fitnessther, Literatuurwijk",
+      ],
       benefits: [
         "Builds strength and flexibility",
         "Improves body alignment",
@@ -257,7 +263,10 @@ function App() {
       icon: "",
       duration: "60 mins",
       image: ashtangayoga,
-      schedule: ["Sunday 7:00-8:00 PM"],
+      schedule: [
+        "Wednesday 10:30–11:30 · Yoga Centrum Oosterwold",
+        "Sunday 19:00–20:00 · Buurtcentrum Parkwijk",
+      ],
       benefits: [
         "Builds heat and stamina",
         "Increases focus and discipline",
@@ -323,7 +332,7 @@ function App() {
       icon: "",
       duration: "60 mins",
       image: onlineyoga,
-      schedule: ["Tuesday 6:00-7:00 AM", "Friday 6:00-7:00 AM"],
+      schedule: ["Tuesday 06:30–07:30 · Online", "Friday 06:30–07:30 · Online"],
       benefits: [
         "Calms the mind",
         "Balances energy",
@@ -411,50 +420,111 @@ function App() {
     },
   ];
 
-  const weeklySchedule = [
+  const scheduleLocations = [
     {
-      day: "Monday",
-      shortDay: "Mon",
-      classes: []
-    },
-    {
-      day: "Tuesday",
-      shortDay: "Tue",
+      id: "parkwijk",
+      name: "Buurtcentrum Parkwijk",
+      shortName: "Parkwijk",
+      tag: "Main Studio",
+      address: "Haagbeukweg 42, 1326 CP Almere",
+      bookingLabel: "Book with me",
+      bookingHref: "#contact",
+      external: false,
+      dot: "bg-matcha",
+      chip: "bg-matcha text-white border-matcha",
+      card: "bg-matcha text-white border-matcha",
+      cardMuted: "text-white/85",
       classes: [
-        { time: "6:00 - 7:00 AM", name: "Online Yoga", type: "Online", color: "bg-[#Fdfbf7] text-matcha border-matcha/30" },
-        { time: "7:00 - 8:00 PM", name: "Hatha Yoga", type: "Offline", color: "bg-matcha text-white border-matcha shadow-md" }
-      ]
+        { day: "Tuesday", start: "19:00", end: "20:00", name: "Hatha Yoga" },
+        { day: "Sunday", start: "19:00", end: "20:00", name: "Ashtanga Yoga" },
+      ],
     },
     {
-      day: "Wednesday",
-      shortDay: "Wed",
-      classes: []
-    },
-    {
-      day: "Thursday",
-      shortDay: "Thu",
-      classes: []
-    },
-    {
-      day: "Friday",
-      shortDay: "Fri",
+      id: "oosterwold",
+      name: "Yoga Centrum Oosterwold",
+      shortName: "Oosterwold",
+      tag: "Partner Studio",
+      address: "Almere Oosterwold",
+      bookingLabel: "Book via Yoga Centrum Oosterwold",
+      bookingHref: "https://yogacentrumoosterwold.nl/",
+      external: true,
+      dot: "bg-chai",
+      chip: "bg-chai text-white border-chai",
+      card: "bg-[#FBF5EC] text-carob-dark border-chai/50",
+      cardMuted: "text-carob/80",
       classes: [
-        { time: "6:00 - 7:00 AM", name: "Online Yoga", type: "Online", color: "bg-[#Fdfbf7] text-matcha border-matcha/30" }
-      ]
+        { day: "Monday", start: "19:00", end: "20:00", name: "Hatha Yoga" },
+        { day: "Wednesday", start: "10:30", end: "11:30", name: "Ashtanga Yoga" },
+        { day: "Wednesday", start: "19:00", end: "20:00", name: "Yolates" },
+        { day: "Thursday", start: "19:30", end: "20:45", name: "Hatha Yoga" },
+      ],
     },
     {
-      day: "Saturday",
-      shortDay: "Sat",
-      classes: []
-    },
-    {
-      day: "Sunday",
-      shortDay: "Sun",
+      id: "fitnessther",
+      name: "Fitnessther",
+      shortName: "Fitnessther",
+      tag: "Literatuurwijk",
+      address: "Literatuurwijk, Almere",
+      bookingLabel: "Book via Fitnessther",
+      bookingHref: "https://fitnessther.nl",
+      external: true,
+      dot: "bg-carob",
+      chip: "bg-carob text-white border-carob",
+      card: "bg-[#F5EFE6] text-carob-dark border-carob/40",
+      cardMuted: "text-carob/80",
       classes: [
-        { time: "7:00 - 8:00 PM", name: "Ashtanga Yoga", type: "Offline", color: "bg-matcha text-white border-matcha shadow-md" }
-      ]
-    }
+        { day: "Sunday", start: "10:00", end: "11:00", name: "Hatha Yoga" },
+      ],
+    },
+    {
+      id: "online",
+      name: "Online Classes",
+      shortName: "Online",
+      tag: "Live via video",
+      address: "Join from anywhere",
+      bookingLabel: "Book with me",
+      bookingHref: "#contact",
+      external: false,
+      dot: "bg-pistache",
+      chip: "bg-pistache text-white border-pistache",
+      card: "bg-white text-matcha-dark border-pistache/60 border-dashed",
+      cardMuted: "text-gray-600",
+      classes: [
+        { day: "Tuesday", start: "06:30", end: "07:30", name: "Online Yoga" },
+        { day: "Friday", start: "06:30", end: "07:30", name: "Online Yoga" },
+      ],
+    },
   ];
+
+  const weekDays = [
+    { day: "Monday", shortDay: "Mon" },
+    { day: "Tuesday", shortDay: "Tue" },
+    { day: "Wednesday", shortDay: "Wed" },
+    { day: "Thursday", shortDay: "Thu" },
+    { day: "Friday", shortDay: "Fri" },
+    { day: "Saturday", shortDay: "Sat" },
+    { day: "Sunday", shortDay: "Sun" },
+  ];
+
+  const visibleLocations = scheduleLocations.filter(
+    (loc) => scheduleFilter === "all" || loc.id === scheduleFilter
+  );
+
+  const weeklySchedule = weekDays.map((d) => ({
+    ...d,
+    classes: visibleLocations
+      .flatMap((loc) =>
+        loc.classes
+          .filter((c) => c.day === d.day)
+          .map((c) => ({ ...c, location: loc }))
+      )
+      .sort((a, b) => a.start.localeCompare(b.start)),
+  }));
+
+  const totalVisibleClasses = visibleLocations.reduce(
+    (sum, loc) => sum + loc.classes.length,
+    0
+  );
 
 
   return (
@@ -797,35 +867,11 @@ function App() {
                         >
                           {services[selectedService].name}
                         </h4>
-                        <span className="bg-matcha text-white px-4 py-2 rounded-full text-sm md:text-base font-semibold whitespace-nowrap ml-4">
-                          {services[selectedService].duration}
-                        </span>
                       </div>
 
                       <p className="text-gray-700 leading-relaxed mb-6 text-sm md:text-lg">
                         {services[selectedService].fullDesc}
                       </p>
-
-                      {/* Schedule */}
-                      <div className="mb-6 bg-almond-light p-4 rounded-2xl border border-pistache">
-                        <h5 className="text-base md:text-xl font-semibold text-matcha mb-3 flex items-center gap-2">
-                          <FaCalendarAlt className="text-pistache" />
-                          Class Schedule:
-                        </h5>
-                        <ul className="space-y-2">
-                          {services[selectedService].schedule.map(
-                            (time, idx) => (
-                              <li
-                                key={idx}
-                                className="flex items-center gap-2 text-gray-700 font-medium text-sm md:text-base"
-                              >
-                                <span className="text-pistache"></span>
-                                <span>{time}</span>
-                              </li>
-                            )
-                          )}
-                        </ul>
-                      </div>
 
                       {/* Benefits */}
                       <div className="mb-6">
@@ -845,16 +891,6 @@ function App() {
                             )
                           )}
                         </ul>
-                      </div>
-
-                      {/* CTA Buttons */}
-                      <div className="flex flex-col sm:flex-row gap-4">
-                        <button className="bg-gradient-to-r from-matcha to-matcha text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl">
-                          Book This Class
-                        </button>
-                        {/* <button className="bg-white border-2 border-matcha text-matcha px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold transition-all duration-300 hover:bg-almond-light">
-                        Learn More
-                      </button> */}
                       </div>
                     </div>
                   </div>
@@ -1301,31 +1337,76 @@ function App() {
                 </div>
               </div>
 
-              {/* Desktop View: Full Week Grid */}
-              <div className="hidden lg:grid grid-cols-7 gap-2 max-w-7xl mx-auto scroll-animate">
-                {weeklySchedule.map((day, index) => (
-                  <div key={index} className={`flex flex-col rounded-3xl border ${day.classes.length > 0 ? 'bg-white border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)]' : 'bg-white/40 border-gray-100'} p-4 transition-all duration-300 hover:-translate-y-1`}>
-                    <div className="text-center mb-4 border-b border-matcha/10 pb-3">
-                      <h4 className="text-xl md:text-2xl font-semibold text-matcha tracking-wide" style={{ fontFamily: "'Lora', serif" }}>{day.shortDay}</h4>
-                      <span className="text-xs md:text-sm text-gray-500 font-medium">{day.day}</span>
+              <p
+                className="text-center text-gray-600 max-w-2xl mx-auto -mt-6 md:-mt-10 mb-8 md:mb-10 text-sm md:text-base px-2 scroll-animate"
+                style={{ fontFamily: "'Lora', serif" }}
+              >
+                Join me at my home studio in Parkwijk, at partner studios across
+                Almere, or online from wherever you are.
+              </p>
+
+              {/* Location Filter */}
+              <div className="-mx-4 md:mx-0 mb-8 md:mb-12">
+                <div
+                  className="flex md:flex-wrap md:justify-center gap-2 md:gap-3 overflow-x-auto px-4 md:px-0 pb-2 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  role="tablist"
+                  aria-label="Filter schedule by location"
+                >
+                  {[{ id: "all", shortName: "All locations", dot: "bg-gradient-to-r from-matcha via-chai to-pistache" }, ...scheduleLocations].map((loc) => {
+                    const active = scheduleFilter === loc.id;
+                    return (
+                      <button
+                        key={loc.id}
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setScheduleFilter(loc.id)}
+                        className={`snap-start shrink-0 flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-full border text-sm font-medium transition-all duration-300 whitespace-nowrap ${
+                          active
+                            ? "bg-matcha text-white border-matcha shadow-md"
+                            : "bg-white text-gray-700 border-[#e2d5c8] hover:border-matcha hover:text-matcha"
+                        }`}
+                      >
+                        <span className={`w-2.5 h-2.5 rounded-full ${loc.dot} ${active ? "ring-2 ring-white/70" : ""}`}></span>
+                        {loc.shortName}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Large Desktop: Full Week Grid */}
+              <div className="hidden xl:grid grid-cols-7 gap-3 max-w-7xl mx-auto">
+                {weeklySchedule.map((day) => (
+                  <div
+                    key={day.day}
+                    className={`flex flex-col rounded-3xl border p-3 transition-all duration-300 ${
+                      day.classes.length > 0
+                        ? "bg-white border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)]"
+                        : "bg-white/40 border-gray-100"
+                    }`}
+                  >
+                    <div className="text-center mb-3 border-b border-matcha/10 pb-3">
+                      <h4 className="text-2xl font-semibold text-matcha tracking-wide" style={{ fontFamily: "'Lora', serif" }}>
+                        {day.shortDay}
+                      </h4>
+                      <span className="text-xs text-gray-500 font-medium">{day.day}</span>
                     </div>
-                    <div className="flex-1 flex flex-col gap-3">
+                    <div className="flex-1 flex flex-col gap-2.5">
                       {day.classes.length > 0 ? (
                         day.classes.map((cls, idx) => (
-                          <div key={idx} className={`p-4 rounded-2xl border ${cls.color} flex flex-col gap-1.5 shadow-sm relative overflow-hidden group`}>
-                            {cls.type === "Online" && (
-                              <div className="absolute top-0 right-0 w-8 h-8 bg-matcha/5 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-300"></div>
-                            )}
-                            <span className={`text-[10px] md:text-xs font-bold uppercase tracking-wider ${cls.type === 'Online' ? 'text-matcha/70' : 'text-white/80'}`}>{cls.type}</span>
-                            <span className="font-bold text-sm md:text-base leading-tight" style={{ fontFamily: "'Inter', sans-serif" }}>{cls.name}</span>
-                            <div className="flex items-center gap-1.5 mt-1">
-                              <FaCalendarAlt className={cls.type === 'Online' ? 'text-matcha/50 text-xs' : 'text-white/70 text-xs'} />
-                              <span className={`text-xs md:text-sm ${cls.type === 'Online' ? 'text-gray-600' : 'text-white/90'}`}>{cls.time}</span>
-                            </div>
+                          <div key={idx} className={`p-3 rounded-2xl border shadow-sm flex flex-col gap-1 ${cls.location.card}`}>
+                            <span className="text-sm font-bold tabular-nums">{cls.start}–{cls.end}</span>
+                            <span className="font-semibold text-sm leading-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
+                              {cls.name}
+                            </span>
+                            <span className={`flex items-center gap-1 text-[11px] leading-tight mt-1 ${cls.location.cardMuted}`}>
+                              <FaMapMarkerAlt className="shrink-0 text-[10px]" />
+                              {cls.location.shortName}
+                            </span>
                           </div>
                         ))
                       ) : (
-                        <div className="flex-1 flex items-center justify-center text-gray-400 text-sm italic opacity-60">
+                        <div className="flex-1 flex items-center justify-center text-gray-400 text-sm italic opacity-60 py-6">
                           Rest Day
                         </div>
                       )}
@@ -1334,44 +1415,104 @@ function App() {
                 ))}
               </div>
 
-              {/* Mobile/Tablet View: Vertical Timeline */}
-              <div className="lg:hidden relative max-w-lg mx-auto scroll-animate px-2 mt-4">
-                {/* Timeline Line */}
-                <div className="absolute left-[31px] sm:left-[39px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-matcha/50 via-matcha/20 to-transparent"></div>
-
-                <div className="flex flex-col gap-6 sm:gap-8">
-                  {weeklySchedule.map((day, index) => {
-                    if (day.classes.length === 0) return null;
-                    return (
-                      <div key={index} className="flex gap-4 sm:gap-6 relative z-10">
-                        {/* Day Node */}
-                        <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full bg-matcha flex flex-col items-center justify-center text-white shadow-lg shadow-matcha/30 border-4 border-[#Fdfbf7] z-10">
-                          <span className="text-sm sm:text-base font-bold leading-none mb-1" style={{ fontFamily: "'Lora', serif" }}>{day.shortDay}</span>
-                          <span className="text-[10px] sm:text-xs opacity-80">{day.classes.length} class{day.classes.length > 1 ? 'es' : ''}</span>
-                        </div>
-                        
-                        {/* Classes Content */}
-                        <div className="flex-1 flex flex-col gap-3 pt-1">
-                          <span className="text-sm font-semibold text-gray-500 ml-1">{day.day}</span>
-                          {day.classes.map((cls, idx) => (
-                            <div key={idx} className={`p-4 rounded-3xl border ${cls.color} flex flex-col gap-1.5 shadow-md relative overflow-hidden group`}>
-                              {cls.type === "Online" && (
-                                <div className="absolute top-0 right-0 w-12 h-12 bg-matcha/5 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500"></div>
-                              )}
-                              <div className="flex justify-between items-start">
-                                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full ${cls.type === 'Online' ? 'bg-matcha/10 text-matcha' : 'bg-white/20 text-white'}`}>{cls.type}</span>
-                                <div className="flex items-center gap-1.5 bg-black/5 px-2 py-1 rounded-full">
-                                  <FaCalendarAlt className={cls.type === 'Online' ? 'text-matcha/70 text-[10px]' : 'text-white/90 text-[10px]'} />
-                                  <span className={`text-[10px] font-semibold ${cls.type === 'Online' ? 'text-matcha' : 'text-white'}`}>{cls.time}</span>
-                                </div>
-                              </div>
-                              <span className="font-bold text-base mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>{cls.name}</span>
-                            </div>
-                          ))}
-                        </div>
+              {/* Mobile / Tablet / Small Desktop: Day Cards */}
+              <div className="xl:hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 max-w-5xl mx-auto">
+                {weeklySchedule
+                  .filter((day) => day.classes.length > 0)
+                  .map((day) => (
+                    <div
+                      key={day.day}
+                      className="bg-white rounded-3xl border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] p-4 sm:p-5 flex gap-4"
+                    >
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-matcha flex flex-col items-center justify-center text-white shadow-md shadow-matcha/30">
+                        <span className="text-base sm:text-lg font-bold leading-none" style={{ fontFamily: "'Lora', serif" }}>
+                          {day.shortDay}
+                        </span>
+                        <span className="text-[10px] opacity-80 mt-1">
+                          {day.classes.length} class{day.classes.length > 1 ? "es" : ""}
+                        </span>
                       </div>
-                    );
-                  })}
+                      <div className="flex-1 min-w-0 flex flex-col gap-2.5">
+                        {day.classes.map((cls, idx) => (
+                          <div key={idx} className={`px-3.5 py-3 rounded-2xl border ${cls.location.card}`}>
+                            <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                              <span className="font-semibold text-sm sm:text-base leading-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
+                                {cls.name}
+                              </span>
+                              <span className="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap">
+                                {cls.start}–{cls.end}
+                              </span>
+                            </div>
+                            <span className={`flex items-center gap-1 text-xs mt-1.5 ${cls.location.cardMuted}`}>
+                              <FaMapMarkerAlt className="shrink-0 text-[10px]" />
+                              <span className="truncate">{cls.location.name}</span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+
+              {totalVisibleClasses === 0 && (
+                <p className="text-center text-gray-500 italic py-8">No classes at this location right now.</p>
+              )}
+
+              {/* Locations & Booking */}
+              <div className="mt-14 md:mt-20">
+                <h4
+                  className="text-2xl md:text-3xl text-center text-matcha font-semibold mb-6 md:mb-10"
+                  style={{ fontFamily: "'Lora', serif" }}
+                >
+                  Where to find me &amp; how to book
+                </h4>
+                <div
+                  className={`grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mx-auto ${
+                    visibleLocations.length === 1
+                      ? "sm:grid-cols-1 max-w-md"
+                      : "xl:grid-cols-4 max-w-7xl"
+                  }`}
+                >
+                  {visibleLocations.map((loc) => (
+                    <div
+                      key={loc.id}
+                      className="relative bg-[#Fdfbf7] rounded-3xl border border-[#e2d5c8] p-5 md:p-6 flex flex-col shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                    >
+                      <div className={`absolute top-0 left-0 right-0 h-1.5 ${loc.dot}`}></div>
+                      <h5 className="text-lg md:text-xl font-semibold text-matcha mt-1 leading-snug" style={{ fontFamily: "'Lora', serif" }}>
+                        {loc.name}
+                      </h5>
+                      <p className="flex items-start gap-1.5 text-sm text-gray-500 mt-1">
+                        <FaMapMarkerAlt className="shrink-0 mt-0.5 text-xs" />
+                        {loc.address}
+                      </p>
+                      <ul className="mt-4 mb-5 space-y-2 flex-1">
+                        {loc.classes.map((c, idx) => (
+                          <li key={idx} className="flex items-baseline justify-between gap-3 text-sm border-b border-dashed border-[#e2d5c8] pb-2 last:border-0">
+                            <span className="text-gray-700">
+                              <span className="font-semibold text-carob">{c.day.slice(0, 3)}</span>{" "}
+                              {c.name}
+                            </span>
+                            <span className="tabular-nums text-gray-600 whitespace-nowrap">
+                              {c.start}–{c.end}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href={loc.bookingHref}
+                        {...(loc.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className={`text-center px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-[1.02] shadow-md ${
+                          loc.external
+                            ? "bg-white text-matcha border-2 border-matcha hover:bg-matcha hover:text-white"
+                            : "bg-matcha text-white hover:bg-matcha-dark"
+                        }`}
+                      >
+                        {loc.bookingLabel}
+                        {loc.external && <span aria-hidden="true"> ↗</span>}
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
