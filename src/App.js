@@ -1896,7 +1896,10 @@ function App() {
                       1326 CP Almere, Netherlands
                     </p>
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
-                      Email: info@satvikyoga.nl
+                      Email:{" "}
+                      <a href="mailto:info.satvikyoga@gmail.com" className="text-matcha hover:underline break-all">
+                        info.satvikyoga@gmail.com
+                      </a>
                     </p>
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
                       Phone : +31 6 44518699
@@ -2041,7 +2044,10 @@ function App() {
                     <p className="text-gray-700 mb-6 text-base md:text-lg">
                       Phone: +31 6 44518699
                       <br />
-                      Email: info@satvikyoga.nl
+                      Email:{" "}
+                      <a href="mailto:info.satvikyoga@gmail.com" className="text-matcha hover:underline break-all">
+                        info.satvikyoga@gmail.com
+                      </a>
                     </p>
 
                     <button
