@@ -448,10 +448,10 @@ function App() {
       bookingLabel: "Book via Yoga Centrum Oosterwold",
       bookingHref: "https://yogacentrumoosterwold.nl/",
       external: true,
-      dot: "bg-chai",
-      chip: "bg-chai text-white border-chai",
-      card: "bg-[#FBF5EC] text-carob-dark border-chai/50",
-      cardMuted: "text-carob/80",
+      dot: "bg-matcha",
+      chip: "bg-matcha text-white border-matcha",
+      card: "bg-matcha text-white border-matcha",
+      cardMuted: "text-white/85",
       classes: [
         { day: "Monday", start: "19:00", end: "20:00", name: "Hatha Yoga" },
         { day: "Wednesday", start: "10:30", end: "11:30", name: "Ashtanga Yoga" },
@@ -468,10 +468,10 @@ function App() {
       bookingLabel: "Book via Fitnessther",
       bookingHref: "https://fitnessther.nl",
       external: true,
-      dot: "bg-carob",
-      chip: "bg-carob text-white border-carob",
-      card: "bg-[#F5EFE6] text-carob-dark border-carob/40",
-      cardMuted: "text-carob/80",
+      dot: "bg-matcha",
+      chip: "bg-matcha text-white border-matcha",
+      card: "bg-matcha text-white border-matcha",
+      cardMuted: "text-white/85",
       classes: [
         { day: "Sunday", start: "10:00", end: "11:00", name: "Hatha Yoga" },
       ],
@@ -485,10 +485,10 @@ function App() {
       bookingLabel: "Book with me",
       bookingHref: "#contact",
       external: false,
-      dot: "bg-pistache",
-      chip: "bg-pistache text-white border-pistache",
-      card: "bg-white text-matcha-dark border-pistache/60 border-dashed",
-      cardMuted: "text-gray-600",
+      dot: "bg-matcha",
+      chip: "bg-matcha text-white border-matcha",
+      card: "bg-matcha text-white border-matcha",
+      cardMuted: "text-white/85",
       classes: [
         { day: "Tuesday", start: "06:30", end: "07:30", name: "Online Yoga" },
         { day: "Friday", start: "06:30", end: "07:30", name: "Online Yoga" },
@@ -1352,7 +1352,7 @@ function App() {
                   role="tablist"
                   aria-label="Filter schedule by location"
                 >
-                  {[{ id: "all", shortName: "All locations", dot: "bg-gradient-to-r from-matcha via-chai to-pistache" }, ...scheduleLocations].map((loc) => {
+                  {[{ id: "all", shortName: "All locations", dot: "bg-matcha" }, ...scheduleLocations].map((loc) => {
                     const active = scheduleFilter === loc.id;
                     return (
                       <button
@@ -1553,9 +1553,9 @@ function App() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8 max-w-6xl mx-auto items-center">
+              <div className="flex flex-wrap justify-center gap-5 md:gap-6 max-w-7xl mx-auto items-center">
                 {/* Once a Week */}
-                <div className="relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
+                <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
                   <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
@@ -1586,7 +1586,7 @@ function App() {
                 </div>
 
                 {/* Twice a Week (Most Popular) */}
-                <div className="relative bg-matcha p-6 md:p-8 shadow-[0_8px_30px_rgba(91,112,82,0.3)] scroll-animate transform md:scale-105 z-10 transition-all duration-500 hover:shadow-[0_12px_40px_rgba(91,112,82,0.4)] hover:-translate-y-2">
+                <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] relative bg-matcha p-6 md:p-8 shadow-[0_8px_30px_rgba(91,112,82,0.3)] scroll-animate transform md:scale-105 z-10 transition-all duration-500 hover:shadow-[0_12px_40px_rgba(91,112,82,0.4)] hover:-translate-y-2">
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                     <span className="bg-pistache text-white px-4 md:px-5 py-1 md:py-1.5 text-[10px] md:text-xs tracking-widest uppercase font-semibold border border-white/20 shadow-md whitespace-nowrap" style={{ fontFamily: "'Inter', sans-serif" }}>
                       Most Popular
@@ -1624,7 +1624,7 @@ function App() {
                 </div>
 
                 {/* Drop-in */}
-                <div className="relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
+                <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
                   <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
@@ -1658,8 +1658,43 @@ function App() {
                   </div>
                 </div>
 
+                {/* 8 Lesson Bundle */}
+                <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
+                  <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
+                  <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
+                  <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
+                  <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
+                  
+                  <div className="text-center relative z-10">
+                    <h4 className="text-xl md:text-2xl font-semibold text-matcha mb-2 md:mb-3 tracking-wide" style={{ fontFamily: "'Lora', serif" }}>
+                      8 Lesson Bundle
+                    </h4>
+                    <div className="w-10 h-[1px] bg-matcha/30 mx-auto mb-4 md:mb-6"></div>
+                    <div className="flex items-start justify-center gap-1 mb-1">
+                      <span className="text-base md:text-lg font-medium text-carob mt-1 md:mt-2">€</span>
+                      <span className="text-5xl md:text-6xl font-light text-carob tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>80</span>
+                    </div>
+                    <div className="text-[#a09080] text-xs md:text-sm mb-6 md:mb-8 italic" style={{ fontFamily: "'Lora', serif" }}>for 8 classes</div>
+                    
+                    <ul className="space-y-3 md:space-y-4 text-left mb-6 md:mb-8">
+                      <li className="flex items-start gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Just €10 per class</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Save €24 vs. drop-in</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Practice at your own pace</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
                 {/* Online Classes */}
-                <div className="relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
+                <div className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] relative bg-[#Fdfbf7] p-6 md:p-8 border border-[#e2d5c8] shadow-[0_4px_20px_-4px_rgba(210,195,175,0.4)] transition-all duration-500 hover:shadow-[0_8px_30px_-4px_rgba(210,195,175,0.6)] scroll-animate group hover:-translate-y-2">
                   <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
                   <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-matcha/40 transition-all duration-300 group-hover:w-12 group-hover:h-12"></div>
