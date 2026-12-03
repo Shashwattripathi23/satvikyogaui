@@ -432,8 +432,8 @@ function App() {
       external: false,
       dot: "bg-matcha",
       chip: "bg-matcha text-white border-matcha",
-      card: "bg-matcha text-white border-matcha",
-      cardMuted: "text-white/85",
+      card: "bg-vanilla-light text-carob-dark border-vanilla-dark",
+      cardMuted: "text-carob/80",
       classes: [
         { day: "Tuesday", start: "19:00", end: "20:00", name: "Hatha Yoga" },
         { day: "Sunday", start: "19:00", end: "20:00", name: "Ashtanga Yoga" },
@@ -450,8 +450,8 @@ function App() {
       external: true,
       dot: "bg-matcha",
       chip: "bg-matcha text-white border-matcha",
-      card: "bg-matcha text-white border-matcha",
-      cardMuted: "text-white/85",
+      card: "bg-vanilla-light text-carob-dark border-vanilla-dark",
+      cardMuted: "text-carob/80",
       classes: [
         { day: "Monday", start: "19:00", end: "20:00", name: "Hatha Yoga" },
         { day: "Wednesday", start: "10:30", end: "11:30", name: "Ashtanga Yoga" },
@@ -470,8 +470,8 @@ function App() {
       external: true,
       dot: "bg-matcha",
       chip: "bg-matcha text-white border-matcha",
-      card: "bg-matcha text-white border-matcha",
-      cardMuted: "text-white/85",
+      card: "bg-vanilla-light text-carob-dark border-vanilla-dark",
+      cardMuted: "text-carob/80",
       classes: [
         { day: "Sunday", start: "10:00", end: "11:00", name: "Hatha Yoga" },
       ],
@@ -487,8 +487,8 @@ function App() {
       external: false,
       dot: "bg-matcha",
       chip: "bg-matcha text-white border-matcha",
-      card: "bg-matcha text-white border-matcha",
-      cardMuted: "text-white/85",
+      card: "bg-vanilla-light text-carob-dark border-vanilla-dark",
+      cardMuted: "text-carob/80",
       classes: [
         { day: "Tuesday", start: "06:30", end: "07:30", name: "Online Yoga" },
         { day: "Friday", start: "06:30", end: "07:30", name: "Online Yoga" },
@@ -1672,22 +1672,22 @@ function App() {
                     <div className="w-10 h-[1px] bg-matcha/30 mx-auto mb-4 md:mb-6"></div>
                     <div className="flex items-start justify-center gap-1 mb-1">
                       <span className="text-base md:text-lg font-medium text-carob mt-1 md:mt-2">€</span>
-                      <span className="text-5xl md:text-6xl font-light text-carob tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>80</span>
+                      <span className="text-5xl md:text-6xl font-light text-carob tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>90</span>
                     </div>
                     <div className="text-[#a09080] text-xs md:text-sm mb-6 md:mb-8 italic" style={{ fontFamily: "'Lora', serif" }}>for 8 classes</div>
                     
                     <ul className="space-y-3 md:space-y-4 text-left mb-6 md:mb-8">
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Just €10 per class</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Valid for 90 days</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Save €24 vs. drop-in</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Just €11.25 per class</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Practice at your own pace</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Save €14 vs. drop-in</span>
                       </li>
                     </ul>
                   </div>
