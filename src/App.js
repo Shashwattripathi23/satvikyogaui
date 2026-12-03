@@ -1672,7 +1672,7 @@ function App() {
                     <div className="w-10 h-[1px] bg-matcha/30 mx-auto mb-4 md:mb-6"></div>
                     <div className="flex items-start justify-center gap-1 mb-1">
                       <span className="text-base md:text-lg font-medium text-carob mt-1 md:mt-2">€</span>
-                      <span className="text-5xl md:text-6xl font-light text-carob tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>90</span>
+                      <span className="text-5xl md:text-6xl font-light text-carob tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>80</span>
                     </div>
                     <div className="text-[#a09080] text-xs md:text-sm mb-6 md:mb-8 italic" style={{ fontFamily: "'Lora', serif" }}>for 8 classes</div>
                     
@@ -1683,11 +1683,11 @@ function App() {
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Just €11.25 per class</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Just €10 per class</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Save €14 vs. drop-in</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">Save €24 vs. drop-in</span>
                       </li>
                     </ul>
                   </div>
