@@ -1718,7 +1718,7 @@ function App() {
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
-                        <span className="text-[#5a4f43] text-sm leading-snug">Access to community</span>
+                        <span className="text-[#5a4f43] text-sm leading-snug">2 classes a week</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-pistache mt-1.5 md:mt-2 shrink-0"></div>
